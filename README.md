@@ -20,9 +20,23 @@ The backend (agents, WhatsApp channel, multi-tenant API) lives in the
 - Next.js (App Router) + TypeScript
 - Consumes the Farol AI backend API over HTTPS
 - Authentication: JWT issued by the backend, stored in an httpOnly cookie;
-  every request is tenant-scoped by the backend
+  every request is tenant-scoped by the backend. The token never reaches
+  browser JavaScript: login and API calls go through Next route handlers
+  and server components.
+
+## Running locally
+
+```bash
+npm install
+cp .env.example .env   # set FAROL_API_BASE_URL to the backend origin
+npm run dev
+```
+
+Quality gates: `npm run lint`, `npm run typecheck`, `npm test`,
+`npm run build`.
 
 ## Status
 
-Scaffolding stage. Work is tracked in this repository's issues, in order:
-foundation and login first, then the operational screens.
+Foundation, Home KPIs and the approval queue are implemented (issues
+#1–#3). Remaining sections are navigation placeholders tracked by their
+own issues.
