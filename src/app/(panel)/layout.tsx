@@ -7,10 +7,10 @@ import LogoutButton from "@/components/LogoutButton";
 const NAV = [
   { href: "/", label: "Início", ready: true },
   { href: "/aprovacoes", label: "Aprovações", ready: true },
-  { href: "/comissoes", label: "Comissões", ready: false },
-  { href: "/sinistros", label: "Sinistros", ready: false },
-  { href: "/clientes", label: "Clientes", ready: false },
-  { href: "/agente", label: "Agente", ready: false },
+  { href: "/comissoes", label: "Comissões", ready: true },
+  { href: "/sinistros", label: "Sinistros", ready: true },
+  { href: "/clientes", label: "Clientes", ready: true },
+  { href: "/agente", label: "Agente", ready: true },
   { href: "/configuracoes", label: "Configurações", ready: false },
 ];
 

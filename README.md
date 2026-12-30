@@ -8,7 +8,7 @@ The backend (agents, WhatsApp channel, multi-tenant API) lives in the
 
 - Home with operational KPIs for the brokerage
 - Approval queue for actions the agents propose (invoices, escalations, reports)
-- Commissions by insurer, including expected-vs-received divergences
+- Commissions by insurer, with statement divergences to review
 - Active and escalated claims
 - Client portfolio with a per-client record (policies, claims, conversations)
 - Agent status and activity log
@@ -37,6 +37,7 @@ Quality gates: `npm run lint`, `npm run typecheck`, `npm test`,
 
 ## Status
 
-Foundation, Home KPIs and the approval queue are implemented (issues
-#1–#3). Remaining sections are navigation placeholders tracked by their
-own issues.
+Foundation, Home KPIs, the approval queue, commissions, claims, the
+client portfolio and agent status are implemented (issues #1–#7).
+Settings (#8) and the audit trail (#9) are navigation placeholders
+tracked by their own issues; both still need backend endpoints.
