@@ -3,8 +3,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import ClaimsView from "./ClaimsView";
 import type { Claim } from "@/lib/api";
 
+const routerPush = vi.fn();
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ refresh: vi.fn() }),
+  useRouter: () => ({ refresh: vi.fn(), push: routerPush }),
 }));
 
 const escalated: Claim = {
@@ -62,6 +63,28 @@ describe("ClaimsView", () => {
       expect.objectContaining({ method: "POST" }),
     );
     expect(await screen.findByText(/Atualização enviada/)).toBeInTheDocument();
+  });
+
+  it("closes through the proxy and lands on the closed detail", async () => {
+    const fetchMock = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ ...escalated, stage: "closed" }),
+    }));
+    vi.stubGlobal("fetch", fetchMock);
+    render(
+      <ClaimsView claims={[escalated]} total={1} stage="open" selected={escalated} />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Encerrar sinistro/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Confirmar encerramento/ }));
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/claims/claim-1/close",
+      expect.objectContaining({ method: "POST" }),
+    );
+    await vi.waitFor(() =>
+      expect(routerPush).toHaveBeenCalledWith(
+        "/sinistros?estagio=closed&id=claim-1",
+      ),
+    );
   });
 
   it("shows the empty state and no actions for a closed claim", () => {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Claim } from "@/lib/api";
 import { formatAge, formatDateTime } from "@/lib/format";
-import { claimStageLabel } from "@/lib/labels";
+import { claimSeverityLabel, claimStageLabel, claimTypeLabel } from "@/lib/labels";
 import ClaimActions from "./ClaimActions";
 
 export const CLAIM_STAGE_FILTERS = [
@@ -73,8 +73,8 @@ export default function ClaimsView({
                     </span>
                   </span>
                   <span className="queue-meta">
-                    {claim.claim_type ?? "tipo não informado"}
-                    {claim.severity ? ` · gravidade ${claim.severity}` : ""} · atualizado{" "}
+                    {claimTypeLabel(claim.claim_type)}
+                    {claim.severity ? ` · gravidade ${claimSeverityLabel(claim.severity)}` : ""} · atualizado{" "}
                     {formatAge(claim.updated_at)}
                   </span>
                 </Link>
@@ -96,9 +96,9 @@ export default function ClaimsView({
               )}
               <dl className="payload">
                 <dt>Tipo</dt>
-                <dd>{selected.claim_type ?? "—"}</dd>
+                <dd>{claimTypeLabel(selected.claim_type)}</dd>
                 <dt>Gravidade</dt>
-                <dd>{selected.severity ?? "—"}</dd>
+                <dd>{claimSeverityLabel(selected.severity)}</dd>
                 <dt>Descrição</dt>
                 <dd>{selected.description ?? "—"}</dd>
                 <dt>Local</dt>

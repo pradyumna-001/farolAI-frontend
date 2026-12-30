@@ -52,3 +52,27 @@ const LOG_SOURCES: Record<string, string> = {
 export function logSourceLabel(source: string): string {
   return LOG_SOURCES[source] ?? source;
 }
+
+const CLAIM_TYPES: Record<string, string> = {
+  collision: "colisão",
+  glass: "vidro",
+  theft: "roubo/furto",
+  fire: "incêndio",
+  flood: "alagamento",
+  other: "outro",
+};
+
+export function claimTypeLabel(type: string | null): string {
+  if (!type) return "tipo não informado";
+  return CLAIM_TYPES[type] ?? type;
+}
+
+const CLAIM_SEVERITIES: Record<string, string> = {
+  simple: "simples",
+  severe: "grave",
+};
+
+export function claimSeverityLabel(severity: string | null): string {
+  if (!severity) return "—";
+  return CLAIM_SEVERITIES[severity] ?? severity;
+}

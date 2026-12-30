@@ -36,7 +36,13 @@ export default function ClaimActions({ claimId }: { claimId: string }) {
       });
       setMessage("");
       setConfirmingClose(false);
-      router.refresh();
+      if (action === "close") {
+        // The claim leaves the active list on refresh, which would unmount
+        // this feedback; land on its detail under the closed filter instead.
+        router.push(`/sinistros?estagio=closed&id=${claimId}`);
+      } else {
+        router.refresh();
+      }
     } catch {
       setFeedback({ ok: false, text: "Falha de conexão. Tente de novo." });
     } finally {

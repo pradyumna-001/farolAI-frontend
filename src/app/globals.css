@@ -85,6 +85,7 @@ body {
 /* Approvals */
 .queue { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(300px, 1.2fr); gap: 1.25rem; margin-top: 1.5rem; align-items: start; }
 .queue-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+a.queue-item { text-decoration: none; color: inherit; }
 .queue-item {
   width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border);
   border-radius: 12px; padding: .9rem 1rem; cursor: pointer; display: grid; gap: .2rem;

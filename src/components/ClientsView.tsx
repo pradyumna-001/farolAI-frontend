@@ -9,6 +9,7 @@ import {
 } from "@/lib/format";
 import {
   claimStageLabel,
+  claimTypeLabel,
   conversationStatusLabel,
   policyStatusLabel,
 } from "@/lib/labels";
@@ -170,7 +171,7 @@ export function ClientRecord({ file }: { file: ClientFile }) {
                     <span className="badge">{claimStageLabel(claim.stage)}</span>
                   </p>
                   <p className="queue-meta">
-                    {claim.claim_type ?? "tipo não informado"} · atualizado{" "}
+                    {claimTypeLabel(claim.claim_type)} · atualizado{" "}
                     {formatDateTime(claim.updated_at)}
                   </p>
                 </li>
