@@ -215,3 +215,99 @@ export interface AgentStatus {
   last_llm_call_at: string | null;
   recent_logs: AgentLogEntry[];
 }
+
+// Settings and audit trail (issues #8 and #9). Integration status only ever
+// carries configured/not-configured flags plus non-secret detail; credential
+// values never leave the backend.
+export interface Tenant {
+  id: string;
+  name: string;
+  slug: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface WhatsappIntegrationDetail {
+  provider: string;
+  instance_name: string;
+  phone_number: string | null;
+  is_active: boolean;
+}
+
+export interface InvoiceProviderIntegrationDetail {
+  provider: "focus_nfe";
+  environment: "sandbox" | "production";
+  taker_document_configured: boolean;
+}
+
+export interface LlmIntegrationDetail {
+  model: string | null;
+}
+
+export interface InsurerPortalsIntegrationDetail {
+  stored_credentials: number;
+}
+
+export type IntegrationStatus =
+  | {
+      key: "whatsapp";
+      configured: boolean;
+      credentials_configured: boolean;
+      detail: WhatsappIntegrationDetail | null;
+    }
+  | {
+      key: "invoice_provider";
+      configured: boolean;
+      credentials_configured: boolean;
+      detail: InvoiceProviderIntegrationDetail;
+    }
+  | {
+      key: "llm";
+      configured: boolean;
+      credentials_configured: boolean;
+      detail: LlmIntegrationDetail;
+    }
+  | {
+      key: "insurer_portals";
+      configured: boolean;
+      credentials_configured: boolean;
+      detail: InsurerPortalsIntegrationDetail;
+    };
+
+export interface TeamMember {
+  id: string;
+  email: string;
+  is_active: boolean;
+  created_at: string;
+}
+
+export interface RetentionPolicy {
+  years: number;
+  note: string;
+}
+
+export interface Settings {
+  tenant: Tenant;
+  integrations: IntegrationStatus[];
+  team: TeamMember[];
+  retention: RetentionPolicy;
+}
+
+export type AuditActorType = "human" | "system" | "agent";
+
+export interface AuditEntry {
+  id: string;
+  at: string;
+  actor_type: AuditActorType;
+  actor_id: string | null;
+  actor_email: string | null;
+  action: string;
+  entity_type: string;
+  entity_id: string | null;
+  entity_label: string | null;
+  detail: Record<string, unknown> | string | null;
+}
+
+export interface AuditPage extends ListEnvelope<AuditEntry> {
+  retention: RetentionPolicy;
+}

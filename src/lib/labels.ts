@@ -76,3 +76,66 @@ export function claimSeverityLabel(severity: string | null): string {
   if (!severity) return "—";
   return CLAIM_SEVERITIES[severity] ?? severity;
 }
+
+const APPROVAL_KINDS: Record<string, string> = {
+  invoice_issue: "emissão de nota fiscal",
+  claim_escalation: "escalação de sinistro",
+  daily_report: "relatório diário",
+};
+
+export function approvalKindLabel(kind: string): string {
+  return APPROVAL_KINDS[kind] ?? kind;
+}
+
+const INTEGRATIONS: Record<string, string> = {
+  whatsapp: "WhatsApp",
+  invoice_provider: "Emissão de nota fiscal",
+  llm: "Modelo de IA (LLM)",
+  insurer_portals: "Portais das seguradoras",
+};
+
+export function integrationLabel(key: string): string {
+  return INTEGRATIONS[key] ?? key;
+}
+
+const AUDIT_ACTIONS: Record<string, string> = {
+  created: "criada",
+  approved: "aprovada",
+  rejected: "rejeitada",
+  expired: "expirada",
+  executed: "executada",
+  execution_failed: "falha na execução",
+  discarded: "descartada",
+  notified: "notificada",
+  tenant_profile_updated: "perfil da corretora atualizado",
+  audit_exported: "auditoria exportada",
+};
+
+export function auditActionLabel(action: string): string {
+  return AUDIT_ACTIONS[action] ?? action;
+}
+
+export const AUDIT_ACTION_OPTIONS = Object.keys(AUDIT_ACTIONS);
+
+const AUDIT_ENTITY_TYPES: Record<string, string> = {
+  approval: "solicitação de aprovação",
+  tenant: "corretora",
+  audit_export: "exportação de auditoria",
+};
+
+export function auditEntityTypeLabel(entityType: string): string {
+  return AUDIT_ENTITY_TYPES[entityType] ?? entityType;
+}
+
+export const AUDIT_ENTITY_TYPE_OPTIONS = Object.keys(AUDIT_ENTITY_TYPES);
+
+const AUDIT_ACTOR_TYPES: Record<string, string> = {
+  human: "usuário",
+  system: "sistema",
+};
+
+export function auditActorTypeLabel(actorType: string): string {
+  return AUDIT_ACTOR_TYPES[actorType] ?? actorType;
+}
+
+export const AUDIT_ACTOR_TYPE_OPTIONS = Object.keys(AUDIT_ACTOR_TYPES);
