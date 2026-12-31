@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import LogoutButton from "@/components/LogoutButton";
 
-// Sections without a screen yet render as disabled placeholders; each is
-// tracked by its own issue in this repository.
+// All nine broker panel screens are implemented; a section without a screen
+// would render as a disabled placeholder tracked by its own issue.
 const NAV = [
   { href: "/", label: "Início", ready: true },
   { href: "/aprovacoes", label: "Aprovações", ready: true },
@@ -11,7 +11,8 @@ const NAV = [
   { href: "/sinistros", label: "Sinistros", ready: true },
   { href: "/clientes", label: "Clientes", ready: true },
   { href: "/agente", label: "Agente", ready: true },
-  { href: "/configuracoes", label: "Configurações", ready: false },
+  { href: "/configuracoes", label: "Configurações", ready: true },
+  { href: "/auditoria", label: "Auditoria", ready: true },
 ];
 
 export default function PanelLayout({ children }: { children: ReactNode }) {

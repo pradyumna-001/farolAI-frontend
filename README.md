@@ -37,7 +37,8 @@ Quality gates: `npm run lint`, `npm run typecheck`, `npm test`,
 
 ## Status
 
-Foundation, Home KPIs, the approval queue, commissions, claims, the
-client portfolio and agent status are implemented (issues #1–#7).
-Settings (#8) and the audit trail (#9) are navigation placeholders
-tracked by their own issues; both still need backend endpoints.
+All nine broker panel screens are implemented (issues #1–#9): foundation,
+Home KPIs, the approval queue, commissions, claims, the client portfolio,
+agent status, settings and integrations (configured/not-configured state
+only, never credential values) and the audit trail with regulatory CSV
+export.
